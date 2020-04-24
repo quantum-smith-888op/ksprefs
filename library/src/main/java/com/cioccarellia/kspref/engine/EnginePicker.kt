@@ -15,4 +15,13 @@
  */
 package com.cioccarellia.kspref.engine
 
-object EnginePicker
+import com.cioccarellia.kspref.KsPrefs
+import com.cioccarellia.kspref.engine.model.PlainTextEngine
+
+object EnginePicker {
+    fun select(): Engine {
+        val transformation = KsPrefs.config.transformation
+
+        return PlainTextEngine()
+    }
+}
