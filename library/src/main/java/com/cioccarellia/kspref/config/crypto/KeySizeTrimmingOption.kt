@@ -24,9 +24,9 @@ enum class KeySizeTrimmingOption {
     TRIM_256;
 
     fun byteCount(): Int = when (this) {
-        KeySizeTrimmingOption.TRIM_128 -> 16
-        KeySizeTrimmingOption.TRIM_192 -> 24
-        KeySizeTrimmingOption.TRIM_256 -> 32
+        TRIM_128 -> 16
+        TRIM_192 -> 24
+        TRIM_256 -> 32
     }
 }
 
