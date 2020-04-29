@@ -17,12 +17,16 @@ package com.cioccarellia.kspref.config.crypto
 
 import com.cioccarellia.kspref.annotations.PreferredForEncryption
 
-enum class KeySizeTrimmingOption(
-    bitCount: Int
-) {
-    UNTOUCHED(-1),
+enum class KeySizeTrimmingOption {
     @PreferredForEncryption
-    TRIM_128(128),
-    TRIM_192(192),
-    TRIM_256(256);
+    TRIM_128,
+    TRIM_192,
+    TRIM_256;
+
+    fun byteCount(): Int = when (this) {
+        KeySizeTrimmingOption.TRIM_128 -> 16
+        KeySizeTrimmingOption.TRIM_192 -> 24
+        KeySizeTrimmingOption.TRIM_256 -> 32
+    }
 }
+
