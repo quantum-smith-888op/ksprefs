@@ -17,6 +17,9 @@
 
 package com.cioccarellia.kspref.intrinsic
 
+import kotlin.contracts.ExperimentalContracts
+import kotlin.contracts.contract
+
 @PublishedApi
 internal object Check {
     fun key(
@@ -29,4 +32,11 @@ internal object Check {
 }
 
 inline fun checkKey(key: String) = require(Check.key(key))
-inline fun <T> checkValue(value: T) = require(Check.value(value))
+
+@OptIn(ExperimentalContracts::class)
+inline fun <T> checkValue(value: T) {
+    contract {
+        returns() implies (value != null)
+    }
+    require(Check.value(value))
+}
