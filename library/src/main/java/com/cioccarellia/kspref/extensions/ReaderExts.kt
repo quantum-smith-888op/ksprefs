@@ -17,6 +17,7 @@ package com.cioccarellia.kspref.extensions
 
 import android.content.SharedPreferences
 import androidx.annotation.CheckResult
+import com.cioccarellia.kspref.exception.NoSuchPrefKeyException
 
 typealias Reader = SharedPreferences
 
@@ -24,5 +25,13 @@ typealias Reader = SharedPreferences
 internal fun Reader.read(
     key: String,
     default: ByteArray
-): ByteArray = getString(key, default.string())
-    ?.bytes() ?: "".bytes()
+): ByteArray = getString(key, default.string())?.bytes() ?: "".bytes()
+
+@CheckResult
+internal fun Reader.readUnsafe(
+    key: String
+): ByteArray = try {
+    getString(key, null)!!.bytes()
+} catch (knpe: KotlinNullPointerException) {
+    throw NoSuchPrefKeyException(key)
+}
