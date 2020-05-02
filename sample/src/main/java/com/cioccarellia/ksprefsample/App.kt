@@ -31,4 +31,9 @@ class App : Application() {
         super.onCreate()
         appContext = this
     }
+
+    override fun onTerminate() {
+        super.onTerminate()
+        prefs.destroy()
+    }
 }
