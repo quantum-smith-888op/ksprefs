@@ -15,9 +15,9 @@
  */
 package com.cioccarellia.kspref.exception
 
-import com.cioccarellia.kspref.config.crypto.parameters.KeyTrimmingOption
+import com.cioccarellia.kspref.config.model.KeySizeCheck
 
 internal class InvalidKsPrefKeySize(
-    size: KeyTrimmingOption,
+    size: KeySizeCheck,
     keyBitCount: Int
 ) : KotlinNullPointerException("Expected size: $size, actual size: $keyBitCount")
