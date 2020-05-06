@@ -18,7 +18,7 @@ package com.cioccarellia.kspref.engine.engine.plaintext
 import com.cioccarellia.kspref.engine.Engine
 import com.cioccarellia.kspref.engine.Transmission
 
-class PlainTextEngine : Engine() {
-    override fun apply(incoming: Transmission) = Transmission(incoming.payload)
-    override fun revert(outgoing: Transmission) = Transmission(outgoing.payload)
+internal class PlainTextEngine : Engine() {
+    override fun derive(incoming: Transmission) = Transmission(incoming.payload)
+    override fun integrate(outgoing: Transmission) = Transmission(outgoing.payload)
 }
