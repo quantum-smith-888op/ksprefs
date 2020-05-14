@@ -20,6 +20,6 @@ import com.cioccarellia.kspref.extensions.string
 
 @PublishedApi
 internal open class CharSequenceConverter : TypeConverter<CharSequence>() {
-    override fun transform(value: CharSequence) = value.toString().bytes()
-    override fun reify(value: ByteArray) = value.string() as CharSequence
+    override fun derive(value: CharSequence) = value.toString().bytes()
+    override fun integrate(value: ByteArray) = value.string() as CharSequence
 }
