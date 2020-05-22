@@ -17,21 +17,21 @@ package com.cioccarellia.ksprefsample
 
 import android.app.Application
 import android.content.Context
-import com.cioccarellia.kspref.KsPrefs
-import com.cioccarellia.kspref.config.EncryptionType
-import com.cioccarellia.kspref.config.model.KeySizeCheck
+import com.cioccarellia.ksprefs.KsPrefs
+import com.cioccarellia.ksprefs.config.EncryptionType
+import com.cioccarellia.ksprefs.config.model.KeySize
 
 class App : Application() {
 
     companion object {
         lateinit var appContext: Context
 
-        private val aes = EncryptionType.AesEcb("dadaaaaaaaaaaaaa", KeySizeCheck.SIZE_128)
+        private val aes = EncryptionType.AesGcm("dadaaaaaaaaaaaaa", KeySize.SIZE_128)
         private val keyStore = EncryptionType.KeyStore("alias0")
 
         val prefs by lazy {
             KsPrefs(appContext) {
-                encryptionType = EncryptionType.PlainText()
+                encryptionType = aes
             }
         }
     }
