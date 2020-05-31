@@ -16,13 +16,12 @@
 package com.cioccarellia.ksprefs.engine.model.base64
 
 import android.util.Base64
-import com.cioccarellia.ksprefs.engine.Engine
 import com.cioccarellia.ksprefs.engine.Transmission
+import com.cioccarellia.ksprefs.engine.base.Engine
 
 internal class Base64Engine(
     private val base64Flags: Int
 ) : Engine() {
-
     override fun derive(incoming: Transmission) = Transmission(
         Base64.encode(incoming.payload, base64Flags)
     )
