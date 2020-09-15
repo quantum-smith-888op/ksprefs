@@ -15,7 +15,7 @@
  */
 package com.cioccarellia.ksprefs.extensions
 
-import com.cioccarellia.ksprefs.exception.EngineException
+import com.cioccarellia.ksprefs.exceptions.EngineException
 
 internal fun <T> Result<T>.getOrThrowException(
     operation: String = ""
