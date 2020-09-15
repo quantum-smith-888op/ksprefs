@@ -16,6 +16,7 @@
 package com.cioccarellia.ksprefs.config.model
 
 import com.cioccarellia.ksprefs.annotations.PreferredForEncryption
+import com.cioccarellia.ksprefs.annotations.PreferredForPerformance
 import com.cioccarellia.ksprefs.internal.ByteSizeable
 
 /**
@@ -23,9 +24,11 @@ import com.cioccarellia.ksprefs.internal.ByteSizeable
  * should be.
  * */
 enum class KeySize : ByteSizeable {
-    @PreferredForEncryption
+    @PreferredForPerformance
     SIZE_128,
     SIZE_192,
+
+    @PreferredForEncryption
     SIZE_256;
 
     override fun bitCount(): Int = when (this) {
