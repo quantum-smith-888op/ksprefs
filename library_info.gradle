@@ -19,8 +19,8 @@ ext.library = [
         compile_sdk         : 30,
 
         publish_group       : "com.cioccarellia",
-        publish_version     : "2.2.0",
-        publish_version_code: 220,
+        publish_version     : "2.2.1",
+        publish_version_code: 221,
 
         description         : "Kotlin SharedPreferences, Simplified",
         website             : "https://github.com/cioccarellia/ksprefs"
