@@ -36,7 +36,7 @@ class AESTests {
     private val ksprefs = KsPrefs(context) {
         encryptionType = EncryptionType.AesEcb(
             "QFLWyiXg5iSpZKBQjxncvoK16oDQRoC0",
-            keySize = KeySize.SIZE_256,
+            keySize = KeySize.SIZE_256_BITS,
             Base64.URL_SAFE
         )
         autoSave = AutoSavePolicy.AUTOMATIC
